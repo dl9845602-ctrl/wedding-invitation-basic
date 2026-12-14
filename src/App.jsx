@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Clock, MapPin, ExternalLink, X } from 'lucide-react';
 
-// ပုံ ၈ ပုံ (public/images/ ထဲတွင် photo1.jpg ~ photo8.jpg ထည့်ထားပါ)
+// Root directory ထဲရှိ ပုံ ၈ ပုံ (photo1.jpg ~ photo8.jpg)
 const PHOTOS = {
   mainPhoto1: '/photo1.jpg',
   bgPhoto2: '/photo2.jpg',
@@ -16,7 +16,6 @@ const PHOTOS = {
     '/photo8.jpg',
   ],
 };
-
 
 const GoldDivider = () => (
   <div className="flex items-center justify-center gap-3 my-4 mx-auto w-3/4 max-w-[340px]">
