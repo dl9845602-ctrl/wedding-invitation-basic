@@ -1,19 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Clock, MapPin, ExternalLink, X } from 'lucide-react';
 
-// Root directory ထဲရှိ ပုံ ၈ ပုံ (photo1.jpg ~ photo8.jpg)
+import photo1 from '../photo1.jpg';
+import photo2 from '../photo2.jpg';
+import photo3 from '../photo3.jpg';
+import photo4 from '../photo4.jpg';
+import photo5 from '../photo5.jpg';
+import photo6 from '../photo6.jpg';
+import photo7 from '../photo7.jpg';
+import photo8 from '../photo8.jpg';
+
 const PHOTOS = {
-  mainPhoto1: '/photo1.jpg',
-  bgPhoto2: '/photo2.jpg',
+  mainPhoto1: photo1,
+  bgPhoto2: photo2,
   memories8: [
-    '/photo1.jpg',
-    '/photo2.jpg',
-    '/photo3.jpg',
-    '/photo4.jpg',
-    '/photo5.jpg',
-    '/photo6.jpg',
-    '/photo7.jpg',
-    '/photo8.jpg',
+    photo1,
+    photo2,
+    photo3,
+    photo4,
+    photo5,
+    photo6,
+    photo7,
+    photo8,
   ],
 };
 
