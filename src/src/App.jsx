@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Clock, MapPin, ExternalLink, X } from 'lucide-react';
 
-// ပုံများ ပြောင်းလဲထည့်သွင်းရန် နေရာ
+// ပုံ ၈ ပုံ (public/images/ ထဲတွင် photo1.jpg ~ photo8.jpg ထည့်ထားပါ)
 const PHOTOS = {
-  mainPhoto1: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85',
-  bgPhoto2: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85',
+  mainPhoto1: '/images/photo1.jpg',
+  bgPhoto2: '/images/photo2.jpg',
   memories8: [
-    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1100&q=85',
+    '/images/photo1.jpg',
+    '/images/photo2.jpg',
+    '/images/photo3.jpg',
+    '/images/photo4.jpg',
+    '/images/photo5.jpg',
+    '/images/photo6.jpg',
+    '/images/photo7.jpg',
+    '/images/photo8.jpg',
   ],
 };
 
@@ -452,7 +452,7 @@ export default function App() {
                 >
                   <img
                     src={photoUrl}
-                    alt={`Memory ${index + 1}`}
+                    alt={`photo${index + 1}.jpg`}
                     className="w-full h-auto max-h-[78vh] object-cover block transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
