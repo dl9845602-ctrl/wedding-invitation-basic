@@ -3,19 +3,20 @@ import { Calendar, Clock, MapPin, ExternalLink, X } from 'lucide-react';
 
 // ပုံ ၈ ပုံ (public/images/ ထဲတွင် photo1.jpg ~ photo8.jpg ထည့်ထားပါ)
 const PHOTOS = {
-  mainPhoto1: '/images/photo1.jpg',
-  bgPhoto2: '/images/photo2.jpg',
+  mainPhoto1: '/photo1.jpg',
+  bgPhoto2: '/photo2.jpg',
   memories8: [
-    '/images/photo1.jpg',
-    '/images/photo2.jpg',
-    '/images/photo3.jpg',
-    '/images/photo4.jpg',
-    '/images/photo5.jpg',
-    '/images/photo6.jpg',
-    '/images/photo7.jpg',
-    '/images/photo8.jpg',
+    '/photo1.jpg',
+    '/photo2.jpg',
+    '/photo3.jpg',
+    '/photo4.jpg',
+    '/photo5.jpg',
+    '/photo6.jpg',
+    '/photo7.jpg',
+    '/photo8.jpg',
   ],
 };
+
 
 const GoldDivider = () => (
   <div className="flex items-center justify-center gap-3 my-4 mx-auto w-3/4 max-w-[340px]">
