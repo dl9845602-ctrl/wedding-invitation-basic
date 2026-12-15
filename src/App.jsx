@@ -314,61 +314,94 @@ export default function App() {
           </div>
         </section>
 
-        {/* PAGE 5: PHOTO 2 SOFT-BLUR BACKGROUND + SOMETHING SPECIAL */}
-        <section className="min-h-[92vh] relative overflow-hidden px-5 py-16 flex justify-center items-center">
-          {/* Soft Blurred Background Image */}
+        {/* PAGE 5: PHOTO 2 FULL CLEAR BACKGROUND + SOMETHING SPECIAL */}
+        <section className="min-h-[92vh] relative overflow-hidden px-6 py-16 flex flex-col justify-center items-center">
+          {/* Clear Full Background Image (Photo 2) */}
           <div
-            className="absolute -inset-3 bg-cover bg-center blur-[3.5px] brightness-95 z-0"
+            className="absolute inset-0 bg-cover bg-center z-0"
             style={{ backgroundImage: `url('${PHOTOS.bgPhoto2}')` }}
           />
+          {/* Subtle Light Veil so both photo & dark text remain super clear */}
+          <div
+            className="absolute inset-0 z-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(255,253,249,0.52) 0%, rgba(255,250,240,0.42) 50%, rgba(255,253,249,0.58) 100%)',
+            }}
+          />
 
-          <div className="relative z-10 w-full max-w-[680px] bg-[#fffcf5]/60 backdrop-blur-sm border-[1.5px] border-white/85 rounded-2xl px-5 py-9 sm:px-9 sm:py-12 shadow-[0_14px_36px_rgba(25,20,14,0.28)] text-center">
-            <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase">
+          {/* Content directly over background photo */}
+          <div className="relative z-10 w-full max-w-[540px] text-center">
+            <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#3d2e17] font-bold uppercase drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]">
               You Are Invited To
             </div>
-            <div className="font-cinzel text-lg sm:text-2xl tracking-[5px] text-[#2b2116] font-semibold mt-1.5">
+            <div className="font-cinzel text-2xl sm:text-3xl tracking-[5px] text-[#2b2116] font-semibold mt-1 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
               SOMETHING
             </div>
-            <div className="font-vibes text-5xl sm:text-7xl text-[#6e4d03] drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] leading-none -mt-1 mb-4">
+            <div className="font-vibes text-6xl sm:text-7xl text-[#8e5b12] drop-shadow-[0_2px_10px_rgba(255,255,255,0.98)] leading-none -mt-1 mb-5">
               Special
             </div>
-            <GoldDivider />
 
-            <div className="text-left max-w-[440px] mx-auto mt-6 flex flex-col gap-3.5">
-              <div className="bg-white/80 border border-[#c59b27]/55 rounded-xl p-4 flex items-start gap-3.5 shadow-sm">
-                <Calendar className="w-5 h-5 text-[#8e680e] shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-cinzel text-[11px] font-bold tracking-[2px] text-[#8e680e] uppercase">
-                    Date / ရက်စွဲ
+            <p className="font-cormorant italic text-base sm:text-lg text-[#2c2218] font-semibold leading-relaxed mb-8 drop-shadow-[0_1px_8px_rgba(255,255,255,0.98)]">
+              Join us for a day filled with beautiful moments,
+              <br />
+              great company and unforgettable memories
+            </p>
+
+            {/* Transparent Minimal Event Details (No White Box) */}
+            <div className="text-left max-w-[390px] mx-auto flex flex-col gap-6">
+              {/* DATE */}
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl border border-[#5a4632]/45 bg-white/30 backdrop-blur-[2px] flex items-center justify-center shrink-0 mt-0.5">
+                  <Calendar className="w-5 h-5 text-[#3d2e17]" strokeWidth={1.6} />
+                </div>
+                <div className="drop-shadow-[0_1px_8px_rgba(255,255,255,0.98)]">
+                  <div className="font-cinzel text-xs font-bold tracking-[2.5px] text-[#5a4632] uppercase">
+                    DATE
                   </div>
-                  <div className="text-[15px] font-bold text-[#221b15] mt-0.5">
+                  <div className="text-base sm:text-lg font-bold text-[#1f1811] mt-0.5">
                     1 . 5 . 2027
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white/80 border border-[#c59b27]/55 rounded-xl p-4 flex items-start gap-3.5 shadow-sm">
-                <Clock className="w-5 h-5 text-[#8e680e] shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-cinzel text-[11px] font-bold tracking-[2px] text-[#8e680e] uppercase">
-                    Time / အချိန်
+              {/* TIME */}
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full border border-[#5a4632]/45 bg-white/30 backdrop-blur-[2px] flex items-center justify-center shrink-0 mt-0.5">
+                  <Clock className="w-5 h-5 text-[#3d2e17]" strokeWidth={1.6} />
+                </div>
+                <div className="drop-shadow-[0_1px_8px_rgba(255,255,255,0.98)]">
+                  <div className="font-cinzel text-xs font-bold tracking-[2.5px] text-[#5a4632] uppercase">
+                    TIME
                   </div>
-                  <div className="text-[15px] font-bold text-[#221b15] mt-0.5">
+                  <div className="text-base sm:text-lg font-bold text-[#1f1811] mt-0.5">
                     8:30 - 11:30
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white/80 border border-[#c59b27]/55 rounded-xl p-4 flex items-start gap-3.5 shadow-sm">
-                <MapPin className="w-5 h-5 text-[#8e680e] shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-cinzel text-[11px] font-bold tracking-[2px] text-[#8e680e] uppercase">
-                    Venue / ခန်းမနေရာ
+              {/* VENUE */}
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full border border-[#5a4632]/45 bg-white/30 backdrop-blur-[2px] flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-5 h-5 text-[#3d2e17]" strokeWidth={1.6} />
+                </div>
+                <div className="drop-shadow-[0_1px_8px_rgba(255,255,255,0.98)]">
+                  <div className="font-cinzel text-xs font-bold tracking-[2.5px] text-[#5a4632] uppercase">
+                    VENUE
                   </div>
-                  <div className="font-padauk text-[15px] font-bold text-[#221b15] mt-0.5">
+                  <div className="font-padauk text-base sm:text-lg font-bold text-[#1f1811] leading-snug mt-0.5">
                     မြကေကေ၊ ပခုက္ကူ (Mya Kay Kay, Pakokku)
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <div className="mt-10 drop-shadow-[0_1px_8px_rgba(255,255,255,0.98)]">
+              <div className="font-vibes text-2xl sm:text-3xl text-[#4a371d]">
+                Your presence will make it even more special
+              </div>
+              <div className="font-cinzel text-[11px] tracking-[3px] text-[#5a4632] font-bold uppercase mt-1">
+                CAN&apos;T WAIT TO SEE YOU!
               </div>
             </div>
           </div>
