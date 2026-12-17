@@ -25,8 +25,10 @@ const PHOTOS = {
   ],
 };
 
-const GoldDivider = () => (
-  <div className="flex items-center justify-center gap-3 my-4 mx-auto w-3/4 max-w-[340px]">
+const GoldDivider = ({ delayClass = '' }) => (
+  <div
+    className={`flex items-center justify-center gap-3 my-4 mx-auto w-3/4 max-w-[340px] ${delayClass}`}
+  >
     <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-[#c59b27] to-transparent" />
     <div className="w-2 h-2 bg-[#c59b27] rotate-45" />
     <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-[#c59b27] to-transparent" />
@@ -72,6 +74,9 @@ export default function App() {
 
   // May 2027 Days (May 1, 2027 is Saturday -> 6 empty slots before 1)
   const mayDays = Array.from({ length: 31 }, (_, i) => i + 1);
+
+  const revealClass = (delayMs) =>
+    isOpened ? `animate-fade-in-up [animation-delay:${delayMs}ms]` : 'opacity-0';
 
   return (
     <div className="w-full max-w-[1140px] mx-auto bg-[#fffdf9] min-h-screen relative overflow-x-hidden shadow-sm">
@@ -127,57 +132,99 @@ export default function App() {
 
       {/* MAIN INVITATION CONTENT */}
       <main
-        className={`transition-all duration-1000 ease-out ${
-          isOpened ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-9'
+        className={`transition-all duration-700 ease-out ${
+          isOpened ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
-        {/* PAGE 1: YOU ARE CORDIALLY INVITED */}
+        {/* PAGE 1: YOU ARE CORDIALLY INVITED (SEQUENTIAL AUTO REVEAL) */}
         <section
-          className="min-h-[75vh] px-5 py-16 flex flex-col justify-center items-center text-center border-b border-[#f3e4bc]"
+          className="min-h-[85vh] px-5 py-16 flex flex-col justify-center items-center text-center border-b border-[#f3e4bc]"
           style={{
             background: 'radial-gradient(circle at top, #ffffff 0%, #faf1df 100%)',
           }}
         >
-          <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase">
+          <div
+            className={`font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase ${revealClass(
+              150
+            )}`}
+          >
             Wedding Invitation
           </div>
-          <GoldDivider />
-          <h1 className="font-cinzel text-2xl sm:text-4xl tracking-[5px] text-[#2e261f] font-semibold leading-relaxed my-2">
+
+          <GoldDivider delayClass={revealClass(350)} />
+
+          <h1
+            className={`font-cinzel text-2xl sm:text-4xl tracking-[5px] text-[#2e261f] font-semibold leading-relaxed my-2 ${revealClass(
+              600
+            )}`}
+          >
             YOU ARE
             <br />
             CORDIALLY
             <br />
             INVITED
           </h1>
-          <p className="font-padauk text-sm sm:text-lg text-[#8e680e] font-bold mt-2">
+
+          <p
+            className={`font-padauk text-sm sm:text-lg text-[#8e680e] font-bold mt-2 ${revealClass(
+              900
+            )}`}
+          >
             မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ရိုသေလေးစားစွာ ဖိတ်ကြားအပ်ပါသည်
           </p>
-          <GoldDivider />
+
+          <GoldDivider delayClass={revealClass(1150)} />
         </section>
 
-        {/* PAGE 2: TO THE WEDDING OF */}
+        {/* PAGE 2: TO THE WEDDING OF (SEQUENTIAL AUTO REVEAL) */}
         <section
-          className="min-h-[82vh] px-5 py-16 flex flex-col justify-center items-center text-center border-b border-[#f3e4bc]"
+          className="min-h-[85vh] px-5 py-16 flex flex-col justify-center items-center text-center border-b border-[#f3e4bc]"
           style={{
             background: 'linear-gradient(180deg, #fffdf9 0%, #f9efe0 100%)',
           }}
         >
-          <div className="w-full max-w-[740px] border-[1.5px] border-[#c59b27]/55 bg-white/85 px-5 py-10 sm:px-11 sm:py-16 rounded-lg relative shadow-[0_12px_30px_rgba(156,118,21,0.08)]">
+          <div
+            className={`w-full max-w-[740px] border-[1.5px] border-[#c59b27]/55 bg-white/85 px-5 py-10 sm:px-11 sm:py-16 rounded-lg relative shadow-[0_12px_30px_rgba(156,118,21,0.08)] ${revealClass(
+              1350
+            )}`}
+          >
             <div className="absolute inset-[7px] border border-[#c59b27]/30 pointer-events-none" />
-            <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase">
+
+            <div
+              className={`font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase ${revealClass(
+                1550
+              )}`}
+            >
               To The Wedding Of
             </div>
-            <GoldDivider />
-            <div className="font-vibes text-4xl sm:text-6xl text-[#8e680e] leading-tight my-2">
+
+            <GoldDivider delayClass={revealClass(1750)} />
+
+            <div
+              className={`font-vibes text-4xl sm:text-6xl text-[#8e680e] leading-tight my-2 ${revealClass(
+                2000
+              )}`}
+            >
               Nyein Pyae Wa
             </div>
-            <div className="font-cormorant italic text-2xl sm:text-3xl text-[#c59b27] font-semibold my-1">
+
+            <div
+              className={`font-cormorant italic text-2xl sm:text-3xl text-[#c59b27] font-semibold my-1 ${revealClass(
+                2250
+              )}`}
+            >
               &amp;
             </div>
-            <div className="font-vibes text-4xl sm:text-6xl text-[#8e680e] leading-tight my-2">
+
+            <div
+              className={`font-vibes text-4xl sm:text-6xl text-[#8e680e] leading-tight my-2 ${revealClass(
+                2500
+              )}`}
+            >
               Thiri Gaday Naing
             </div>
-            <GoldDivider />
+
+            <GoldDivider delayClass={revealClass(2750)} />
           </div>
         </section>
 
