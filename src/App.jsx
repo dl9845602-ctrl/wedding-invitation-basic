@@ -35,7 +35,7 @@ const GoldDivider = () => (
 
 export default function App() {
   const [isOpened, setIsOpened] = useState(false);
-  // 0: before open, 1: page 1 auto show/hide, 2: page 2 auto show/hide, 3: page 3+ main content
+  // 0: before open, 1: page 1 smooth fade in/out, 2: page 2 smooth fade in/out, 3: page 3+ main content
   const [introStage, setIntroStage] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [timeLeft, setTimeLeft] = useState({
@@ -45,7 +45,7 @@ export default function App() {
     secs: '00',
   });
 
-  // Auto sequence for Page 1 & Page 2 after opening scroll
+  // Smooth sequence for Page 1 (4.2s) & Page 2 (4.2s) after opening scroll
   useEffect(() => {
     if (!isOpened) return;
 
@@ -53,12 +53,12 @@ export default function App() {
 
     const t1 = setTimeout(() => {
       setIntroStage(2);
-    }, 2800);
+    }, 4200);
 
     const t2 = setTimeout(() => {
       setIntroStage(3);
       window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 5600);
+    }, 8400);
 
     return () => {
       clearTimeout(t1);
@@ -148,7 +148,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* AUTO INTRO STAGE 1: PAGE 1 (YOU ARE CORDIALLY INVITED) */}
+      {/* SMOOTH AUTO INTRO STAGE 1: PAGE 1 (YOU ARE CORDIALLY INVITED) */}
       {isOpened && introStage === 1 && (
         <section
           onClick={() => setIntroStage(2)}
@@ -157,7 +157,7 @@ export default function App() {
             background: 'radial-gradient(circle at top, #ffffff 0%, #faf1df 100%)',
           }}
         >
-          <div className="animate-page-seq flex flex-col items-center">
+          <div className="animate-page-smooth flex flex-col items-center">
             <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase">
               Wedding Invitation
             </div>
@@ -177,7 +177,7 @@ export default function App() {
         </section>
       )}
 
-      {/* AUTO INTRO STAGE 2: PAGE 2 (TO THE WEDDING OF) */}
+      {/* SMOOTH AUTO INTRO STAGE 2: PAGE 2 (TO THE WEDDING OF) */}
       {isOpened && introStage === 2 && (
         <section
           onClick={() => setIntroStage(3)}
@@ -186,7 +186,7 @@ export default function App() {
             background: 'linear-gradient(180deg, #fffdf9 0%, #f9efe0 100%)',
           }}
         >
-          <div className="animate-page-seq w-full max-w-[740px] border-[1.5px] border-[#c59b27]/55 bg-white/85 px-5 py-10 sm:px-11 sm:py-16 rounded-lg relative shadow-[0_12px_30px_rgba(156,118,21,0.08)]">
+          <div className="animate-page-smooth w-full max-w-[740px] border-[1.5px] border-[#c59b27]/55 bg-white/85 px-5 py-10 sm:px-11 sm:py-16 rounded-lg relative shadow-[0_12px_30px_rgba(156,118,21,0.08)]">
             <div className="absolute inset-[7px] border border-[#c59b27]/30 pointer-events-none" />
             <div className="font-cinzel text-xs sm:text-sm tracking-[4px] text-[#8e680e] font-semibold uppercase">
               To The Wedding Of
